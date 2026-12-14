@@ -238,7 +238,7 @@ Say "--- папка сессии после установки, записей: 
 Check "MiniMax: папка сессии осталась пустой" ($sessItems.Count -eq 0) ''
 Check "MiniMax: агент в <Рабочий стол>\Обучение нейросети\Проекты" (Test-Path -LiteralPath (Join-Path $MD 'INSTRUKTSIYA_AGENTA.md')) ''
 Check "MiniMax: скрытые папки агента скопированы" ((Test-Path -LiteralPath (Join-Path $MD '.cursor')) -and (Test-Path -LiteralPath (Join-Path $MD '.kimi-code')) -and (Test-Path -LiteralPath (Join-Path $MD '.claude'))) ''
-$bad = @(Get-ChildItem -LiteralPath (Join-Path $CF 'Проекты') -Recurse -Force -Include *.command, *.bat | Where-Object { $_.FullName -notlike '*\Агент-конструктор\*\*' })
+$bad = @(Get-ChildItem -LiteralPath (Join-Path $CF 'Проекты') -Force | Where-Object { $_.Name -match '\.(command|bat)$' }); $badIn = @(Get-ChildItem -LiteralPath (Join-Path $CF 'Проекты') -Recurse -Force -File | Where-Object { $_.Extension -in '.command', '.bat' }); Say ("  .bat/.command в «Проекты» напрямую: $($bad.Count); внутри папки агента: $($badIn.Count)"); $bad = @($bad) + @($badIn)
 Check "MiniMax: в «Проекты» нет .command/.bat" ($bad.Count -eq 0) "найдено $($bad.Count)"
 Check "MiniMax: Бренд-директор не тронут" ((Get-Content -LiteralPath (Join-Path $MC 'Результаты\Бренд-директор\01.md') -Raw).Trim() -eq 'keep') ''
 Check "MiniMax: Загрузки не изменены (3 записи как было)" (@(Get-ChildItem -LiteralPath (Join-Path $MH 'Downloads') -Force).Count -eq 3) ''
