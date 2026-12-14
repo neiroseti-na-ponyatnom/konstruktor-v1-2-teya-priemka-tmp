@@ -1,0 +1,119 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Все живые блоки</title>
+<meta name="description" content="Образец живых блоков агента на учебном бренде «Запуск без суеты»."><style>
+@font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2')}
+:root{--bg:#F1F0EC;--bg-alt:#E4E5DF;--ink:#1D2120;--muted:#4F5854;--line:#D2D5CE;--accent:#2B4566;--on-accent:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;font-size:18px}
+section{padding:64px 0}h1{font-size:56px}h2{font-size:40px}
+</style><link rel="stylesheet" href="zhivye-bloki.css"><script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push(String(e.message))});</script></head><body><main><header style="height:100vh;display:grid;place-items:center"><h1>Все 16 живых блоков</h1></header><section class="zb-proc" data-zhivoy="process-scroll" data-raskladka="scena" data-stsena>
+  <div class="zb-proc__sticky"><div class="zb-wrap">
+    <h2>Как проходит работа</h2>
+    <div class="zb-proc__grid">
+      <div class="zb-proc__predmet">
+        <div data-sostoyanie class="is-on"><img src="img/do.webp" alt="До"></div>
+        <div data-sostoyanie><img src="img/v-rabote.webp" alt="В работе"></div>
+        <div data-sostoyanie><img src="img/posle.webp" alt="После"></div>
+      </div>
+      <ol class="zb-steps">
+        <svg class="zb-steps__svg" viewBox="0 0 8 400" preserveAspectRatio="none" aria-hidden="true"><path class="zb-steps__track" d="M4 0V400"/><path class="zb-draw" d="M4 0V400"/></svg>
+        <li data-step class="is-on"><b>01 · фото</b><p>Текст этапа из библиотеки.</p></li>
+        <li data-step><b>02 · работа</b><p>Текст этапа из библиотеки.</p></li>
+        <li data-step><b>03 · готово</b><p>Текст этапа из библиотеки.</p></li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+<section class="zb-shema" data-zhivoy="shema-sborka" data-raskladka="shema" data-stsena>
+  <div class="zb-shema__sticky"><div class="zb-wrap">
+    <div><p data-podpis class="is-on">Сегодня всё разрознено</p><p data-podpis>Появляются связи</p><p data-podpis>Получается цельный результат</p></div>
+    <div class="zb-shema__pole">
+      <svg viewBox="0 0 1000 500" aria-hidden="true"><path class="zb-draw" d="M500 250 L180 120"/><path class="zb-draw" d="M500 250 L820 120"/><path class="zb-draw" d="M500 250 L200 400"/><path class="zb-draw" d="M500 250 L800 400"/></svg>
+      <span data-uzel style="left:46%;top:44%">центр</span>
+      <span data-uzel style="left:12%;top:18%" data-dx="-120" data-dy="-60" data-rot="-8">часть 1</span>
+      <span data-uzel style="left:76%;top:16%" data-dx="140" data-dy="-80" data-rot="6">часть 2</span>
+      <span data-uzel style="left:14%;top:74%" data-dx="-100" data-dy="90" data-rot="5">часть 3</span>
+      <span data-uzel style="left:74%;top:74%" data-dx="120" data-dy="70" data-rot="-5">часть 4</span>
+    </div>
+  </div></div>
+</section>
+<section data-zhivoy="do-posle" data-raskladka="polosa-foto">
+  <div class="zb-wrap"><h2>До и после</h2></div>
+  <div class="zb-ba">
+    <div class="zb-ba__img" style="background-image:url(img/posle.webp)" role="img" aria-label="После"></div>
+    <div class="zb-ba__img zb-ba__before" style="background-image:url(img/do.webp)" role="img" aria-label="До"></div>
+    <span class="zb-ba__tag zb-ba__tag--l">До</span><span class="zb-ba__tag zb-ba__tag--r">После</span>
+    <div class="zb-ba__handle" aria-hidden="true"><span>‹ ›</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Ползунок сравнения до и после">
+  </div>
+</section>
+<section data-zhivoy="cifry" data-raskladka="cifry"><div class="zb-wrap zb-cifry">
+  <div><span data-count="2012" data-prefix="с ">с 2012</span><p>подпись факта</p></div>
+  <div><span data-count="12" data-suffix=" месяцев">12 месяцев</span><p>подпись факта</p></div>
+  <div><span data-count="4" data-prefix="до ">до 4</span><p>подпись факта</p></div>
+</div></section>
+<section data-zhivoy="put-klienta" data-raskladka="put"><div class="zb-wrap zb-put">
+  <div class="zb-put__track"><div class="zb-put__fill"></div></div>
+  <div class="zb-put__row">
+    <div data-tochka><b>01</b><p>Шаг из библиотеки</p></div>
+    <div data-tochka><b>02</b><p>Шаг из библиотеки</p></div>
+    <div data-tochka><b>03</b><p>Шаг из библиотеки</p></div>
+    <div data-tochka><b>04</b><p>Шаг из библиотеки</p></div>
+  </div>
+</div></section>
+<section data-zhivoy="uslugi-interaktiv" data-raskladka="stroki-s-foto"><div class="zb-wrap zb-uslugi">
+  <div role="tablist">
+    <button data-item class="is-on" role="tab" aria-selected="true" data-img="img/a.webp" data-cap="Подпись" data-price="от 4 500 ₽" data-time="7–10 дней"><b>Позиция 1</b></button>
+    <button data-item role="tab" aria-selected="false" data-img="img/b.webp" data-cap="Подпись" data-price="от 12 000 ₽" data-time="2–3 недели"><b>Позиция 2</b></button>
+  </div>
+  <figure data-view><img src="img/a.webp" alt="Подпись"><figcaption><span data-cap>Подпись</span> <span data-price>от 4 500 ₽</span> <span data-time>7–10 дней</span></figcaption></figure>
+</div></section>
+<section data-zhivoy="programma" data-raskladka="programma"><div class="zb-wrap">
+  <details class="zb-modul" open><summary>Модуль 1 · название</summary><div class="zb-modul__body"><p>Что ученик сделает.</p></div></details>
+  <details class="zb-modul"><summary>Модуль 2 · название</summary><div class="zb-modul__body"><p>Что ученик сделает.</p></div></details>
+</div></section>
+<section data-zhivoy="kalkulyator" data-raskladka="kalkulyator"><div class="zb-wrap zb-calc">
+  <div>
+    <button class="zb-chip is-on" data-from="4500" data-term="7–10 дней" role="radio" aria-checked="true">Вариант 1</button>
+    <button class="zb-chip" data-from="12000" data-term="2–3 недели" role="radio" aria-checked="false">Вариант 2</button>
+  </div>
+  <div><p>от <span data-out>4 500</span> ₽</p><p data-term>7–10 дней</p></div>
+</div></section>
+<section data-zhivoy="tarify" data-raskladka="tarify"><div class="zb-wrap">
+  <button data-tarif-rezhim="a" class="is-on" aria-pressed="true">Разово</button>
+  <button data-tarif-rezhim="b" aria-pressed="false">В рассрочку</button>
+  <div class="zb-tarify__grid">
+    <div class="zb-tarif"><h3>Тариф 1</h3><p data-cena-a="цена из библиотеки" data-cena-b="цена в рассрочку">цена из библиотеки</p></div>
+    <div class="zb-tarif zb-tarif--glavnyy"><h3>Тариф 2</h3><p data-cena-a="…" data-cena-b="…">…</p></div>
+  </div>
+</div></section>
+<section class="zb-otzyvy" data-zhivoy="otzyvy" data-raskladka="citata"><div class="zb-wrap">
+  <span data-schet>01</span>
+  <blockquote data-otzyv class="is-on"><p>Отзыв из библиотеки.</p></blockquote>
+  <blockquote data-otzyv><p>Отзыв из библиотеки.</p></blockquote>
+  <button data-prev aria-label="Предыдущий отзыв">←</button><button data-next aria-label="Следующий отзыв">→</button>
+</div></section>
+<section class="zb-faq" data-zhivoy="voprosy" data-raskladka="voprosy"><div class="zb-wrap">
+  <details open><summary>Вопрос из библиотеки?</summary><p>Ответ из библиотеки.</p></details>
+  <details><summary>Вопрос из библиотеки?</summary><p>Ответ из библиотеки.</p></details>
+</div></section>
+<section data-zhivoy="lipkiy-rasskaz" data-raskladka="lipkiy"><div class="zb-wrap zb-lipkiy">
+  <div class="zb-lipkiy__foto"><img data-kadr class="is-on" src="img/1.webp" alt=""><img data-kadr src="img/2.webp" alt=""></div>
+  <div><div data-tekst><h2>Часть 1</h2><p>Текст.</p></div><div data-tekst><h2>Часть 2</h2><p>Текст.</p></div></div>
+</div></section>
+<section class="zb-lenta" data-zhivoy="lenta" data-raskladka="lenta"><div class="zb-wrap">
+  <button data-lenta-prev aria-label="Назад">←</button><button data-lenta-next aria-label="Вперёд">→</button>
+  <div class="zb-lenta__track"><figure class="zb-lenta__item"><img src="img/1.webp" alt=""></figure><figure class="zb-lenta__item"><img src="img/2.webp" alt=""></figure></div>
+</div></section>
+<section data-zhivoy="stroki" data-raskladka="slova"><div class="zb-wrap">
+  <h2><span class="zb-stroka"><span>Первая строка</span></span><span class="zb-stroka"><span>Вторая строка</span></span></h2>
+</div></section>
+<section data-zhivoy="keysy" data-raskladka="keysy"><div class="zb-wrap">
+  <article class="zb-keys" data-keys><h3>Кейс</h3><p>Было → стало, коротко.</p>
+    <button data-keys-knopka aria-expanded="false">Подробнее</button>
+    <div data-keys-detali><p>История из библиотеки.</p></div></article>
+</div></section>
+<section class="zb-final" data-zhivoy="final-scena" data-raskladka="final"><div class="zb-wrap">
+  <div data-slovo aria-hidden="true">сохранить</div>
+  <figure data-foto><img src="img/detal.webp" alt=""></figure>
+  <p>Повтор призыва.</p><a class="btn" href="#">Кнопка</a>
+</div></section><footer style="height:100vh"></footer></main>
+<script src="zhivye-bloki.js"></script></body></html>

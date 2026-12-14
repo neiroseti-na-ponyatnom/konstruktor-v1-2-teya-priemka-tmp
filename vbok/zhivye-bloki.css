@@ -1,0 +1,118 @@
+/* Агент-конструктор v1.1 · живые блоки. Цвета берут роли палитры бренда через переменные:
+   --bg, --bg-alt, --ink, --muted, --line, --accent, --on-accent. Шрифты — из библиотеки бренда. */
+[data-zhivoy]{position:relative}
+[data-zhivoy] :is(h1,h2,h3,h4,p,li,dt,dd,blockquote,summary,figcaption){overflow-wrap:break-word}
+.zb-wrap{width:min(1240px,calc(100% - 80px));margin:0 auto}
+@media (max-width:800px){.zb-wrap{width:calc(100% - 40px)}}
+
+/* 01 процесс */
+.zb-proc{height:320vh}
+.zb-proc__sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.zb-proc__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center}
+.zb-proc__predmet{position:relative;aspect-ratio:4/3;overflow:hidden}
+.zb-proc__predmet [data-sostoyanie]{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.zb-proc__predmet [data-sostoyanie].is-on{opacity:1}
+.zb-proc__predmet img,.zb-proc__predmet .zb-half{width:100%;height:100%;object-fit:cover}
+.zb-steps{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
+.zb-steps__svg{position:absolute;left:0;top:0;width:8px;height:100%}
+.zb-steps__track{stroke:var(--line);stroke-width:2}.zb-draw{stroke:var(--accent);stroke-width:2;fill:none}
+.zb-steps li{padding:14px 0;opacity:.38;transition:opacity .4s}
+.zb-steps li.is-on{opacity:1}
+.zb-proc__stage{font-weight:800;font-size:64px;color:var(--accent);line-height:1}
+@media (max-width:800px),(prefers-reduced-motion:reduce){.zb-proc{height:auto;padding:64px 0}.zb-proc__sticky{position:relative;height:auto}.zb-proc__grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 02 схема связей */
+.zb-shema{height:300vh}
+.zb-shema__sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.zb-shema__pole{position:relative;height:min(62vh,560px)}
+.zb-shema__pole svg{position:absolute;inset:0;width:100%;height:100%}
+.zb-shema [data-uzel]{position:absolute;padding:10px 16px;background:var(--bg-alt);color:var(--ink);border:1px solid var(--line);will-change:transform}
+.zb-shema [data-podpis]{display:none}.zb-shema [data-podpis].is-on{display:block}
+@media (max-width:800px),(prefers-reduced-motion:reduce){.zb-shema{height:auto;padding:64px 0}.zb-shema__sticky{position:relative;height:auto}}
+
+/* 03 до и после */
+.zb-ba{position:relative;width:100%;aspect-ratio:16/8;overflow:hidden;touch-action:pan-y;user-select:none;--p:50%}
+.zb-ba__img{position:absolute;inset:0;background-size:cover;background-position:center}
+.zb-ba__before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.zb-ba__handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--bg);pointer-events:none}
+.zb-ba__handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}
+.zb-ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.zb-ba__tag{position:absolute;top:16px;padding:6px 12px;background:var(--bg);color:var(--ink);font-size:14px}
+.zb-ba__tag--l{left:16px}.zb-ba__tag--r{right:16px}
+
+/* 04 цифры */
+.zb-cifry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.zb-cifry [data-count]{display:block;font-weight:800;font-size:clamp(64px,9vw,150px);line-height:.95;letter-spacing:-.04em;color:var(--accent)}
+@media (max-width:800px){.zb-cifry{grid-template-columns:minmax(0,1fr)}}
+
+/* 05 путь клиента */
+.zb-put{position:relative;padding-top:28px}
+.zb-put__track{position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
+.zb-put__fill{position:absolute;inset:0;background:var(--accent);transform-origin:left center;transform:scaleX(0)}
+.zb-put__row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px}
+.zb-put [data-tochka]{position:relative;padding-top:18px;opacity:.45;transition:opacity .4s}
+.zb-put [data-tochka]::before{content:'';position:absolute;top:-26px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.zb-put [data-tochka].is-on{opacity:1}.zb-put [data-tochka].is-on::before{background:var(--accent);border-color:var(--accent)}
+@media (max-width:800px){.zb-put__row{grid-auto-flow:row}}
+
+/* 06 услуги */
+.zb-uslugi{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+.zb-uslugi [data-item]{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:18px 8px;font:inherit;color:inherit;cursor:pointer}
+.zb-uslugi [data-item].is-on{background:var(--bg-alt)}
+@media (max-width:800px){.zb-uslugi{grid-template-columns:minmax(0,1fr)}}
+
+/* 07 программа */
+.zb-modul{border-top:1px solid var(--line)}
+.zb-modul summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+.zb-modul summary::after{content:'+';transition:transform .3s}.zb-modul[open] summary::after{transform:rotate(45deg)}
+
+/* 08 калькулятор */
+.zb-calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px}
+.zb-calc [data-out]{font-weight:800;font-size:clamp(48px,6vw,96px);line-height:1}
+.zb-chip{border:1px solid var(--line);background:none;padding:10px 16px;font:inherit;cursor:pointer;color:inherit}
+.zb-chip.is-on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (max-width:800px){.zb-calc{grid-template-columns:minmax(0,1fr)}}
+
+/* 09 тарифы */
+.zb-tarify__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.zb-tarif{border:1px solid var(--line);padding:28px}
+.zb-tarif--glavnyy{background:var(--accent);color:var(--on-accent)}
+@media (max-width:800px){.zb-tarify__grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 10 отзывы */
+.zb-otzyvy [data-otzyv]{display:none}.zb-otzyvy [data-otzyv].is-on{display:block}
+.zb-otzyvy blockquote{margin:0;font-size:clamp(26px,3.2vw,48px);line-height:1.2}
+
+/* 11 вопросы */
+.zb-faq details{border-top:1px solid var(--line)}
+.zb-faq summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none}
+
+/* 12 липкий рассказ */
+.zb-lipkiy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.zb-lipkiy__foto{position:sticky;top:10vh;height:80vh}
+.zb-lipkiy__foto [data-kadr]{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.zb-lipkiy__foto [data-kadr].is-on,.zb-lipkiy__foto [data-kadr]:first-child{opacity:1}
+.zb-lipkiy__foto [data-kadr].is-on ~ [data-kadr]{opacity:0}
+.zb-lipkiy [data-tekst]{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+@media (max-width:800px){.zb-lipkiy{grid-template-columns:minmax(0,1fr)}.zb-lipkiy__foto{position:relative;height:auto}.zb-lipkiy [data-tekst]{min-height:0}}
+
+/* 13 лента */
+.zb-lenta__track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.zb-lenta__item{flex:0 0 min(420px,80%);scroll-snap-align:start}
+.zb-lenta__item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* 14 строки */
+.zb-stroka{display:block;overflow:hidden}.zb-stroka > span{display:block}
+
+/* 15 кейсы */
+.zb-keys [data-keys-detali]{display:none}.zb-keys.is-open [data-keys-detali]{display:block}
+
+/* 16 финал */
+.zb-final{position:relative;overflow:hidden;padding:clamp(80px,10vw,160px) 0}
+.zb-final [data-slovo]{font-weight:800;font-size:clamp(80px,20vw,320px);line-height:.8;opacity:.18;white-space:nowrap}
+
+/* фокус с клавиатуры: видимое кольцо на всех управляемых элементах блоков */
+.zb-chip:focus-visible,.zb-uslugi [data-item]:focus-visible,.zb-modul summary:focus-visible,.zb-faq summary:focus-visible,.zb-keys button:focus-visible,.zb-otzyvy button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.zb-ba:focus-within .zb-ba__handle span{outline:2px solid var(--accent);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

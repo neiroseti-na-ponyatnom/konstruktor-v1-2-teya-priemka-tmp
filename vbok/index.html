@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест живых блоков</title>
+<link rel="stylesheet" href="zhivye-bloki.css">
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2')}
+:root{--bg:#F1F0EC;--bg-alt:#E4E5DF;--ink:#1D2120;--muted:#4F5854;--line:#D2D5CE;--accent:#2B4566;--on-accent:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;font-size:18px}
+section{padding:64px 0}h1{font-size:56px}h2{font-size:40px}
+</style></head><body>
+<section class="hero" data-raskladka="hero"><div class="zb-wrap"><h1>Запуск онлайн-курса без перенапряжения</h1><p>Помогаю психологам, преподавателям и другим экспертам собрать и запустить первый онлайн-курс за 6 недель. Без большой команды и без марафонов, срок и цену называю заранее.</p><a class="btn" href="https://example.com/zapis">Записаться на разбор</a></div></section>
+
+<section data-zhivoy="cifry" data-raskladka="cifry"><div class="zb-wrap zb-cifry">
+<div><span data-count="2012" data-prefix="с ">с 2012</span><p>работаем</p></div>
+<div><span data-count="12" data-suffix=" месяцев">12 месяцев</span><p>гарантия</p></div>
+</div></section>
+
+<section data-zhivoy="do-posle" data-raskladka="polosa-foto"><div class="zb-wrap"><h2>До и после</h2></div>
+<div class="zb-ba">
+<div class="zb-ba__img" style="background-image:url(img/plan_do_posle.webp);background-size:200% 100%;background-position:100% 50%"></div>
+<div class="zb-ba__img zb-ba__before" style="background-image:url(img/plan_do_posle.webp);background-size:200% 100%;background-position:0 50%"></div>
+<div class="zb-ba__handle" aria-hidden="true"><span>&#8249; &#8250;</span></div>
+<input type="range" min="0" max="100" value="50" aria-label="Ползунок">
+</div></section>
+
+<section class="zb-proc" data-zhivoy="process-scroll" data-raskladka="scena" data-stsena>
+<div class="zb-proc__sticky"><div class="zb-wrap"><h2>Как проходит работа</h2>
+<div class="zb-proc__grid">
+<div class="zb-proc__predmet"><div data-sostoyanie class="is-on"><img src="img/studia.webp" alt="Студия"></div><div data-sostoyanie><img src="img/ruki_noutbuk.webp" alt="Работа"></div><div data-sostoyanie><img src="img/nastavnica.webp" alt="Наставница"></div></div>
+<ol class="zb-steps"><svg class="zb-steps__svg" viewBox="0 0 8 400" preserveAspectRatio="none" aria-hidden="true"><path class="zb-steps__track" d="M4 0V400"/><path class="zb-draw" d="M4 0V400"/></svg>
+<li data-step class="is-on"><b>01 · тема</b><p>Пишете о теме.</p></li><li data-step><b>02 · работа</b><p>Собираем курс.</p></li><li data-step><b>03 · готово</b><p>Запускаете.</p></li></ol>
+</div></div></div></section>
+
+<section data-zhivoy="voprosy" data-raskladka="voprosy" class="zb-faq"><div class="zb-wrap"><h2>Вопросы</h2>
+<details open><summary>Сколько ждать?</summary><p>Ответ.</p></details><details><summary>Нужно ли куда-то ехать?</summary><p>Ответ.</p></details></div></section>
+<script src="zhivye-bloki.js"></script>
+</body></html>

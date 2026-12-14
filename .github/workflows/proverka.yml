@@ -1,0 +1,37 @@
+name: proverka-konstruktor-v1-2
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка Windows
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\proverka_windows.ps1
+      - name: Живые блоки в Chrome, Edge, WebKit (Playwright)
+        shell: bash
+        run: |
+          python -m pip install -q playwright==1.59.0
+          python -m playwright install webkit
+          export PYTHONIOENCODING=utf-8
+          for s in vse_bloki bez_vboka vbok; do echo "=== $s"; python bloki.py $s; done
+  mac-arm:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка macOS arm
+        run: bash proverka_mac.sh
+      - name: Живые блоки в Chrome и WebKit (Playwright)
+        run: |
+          python3 -m venv /tmp/pwv && /tmp/pwv/bin/pip install -q playwright==1.59.0 && /tmp/pwv/bin/python -m playwright install webkit
+          for s in vse_bloki bez_vboka vbok; do echo "=== $s"; /tmp/pwv/bin/python bloki.py $s; done
+  mac-intel:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка macOS intel
+        run: bash proverka_mac.sh
+      - name: Живые блоки в Chrome и WebKit (Playwright)
+        run: |
+          python3 -m venv /tmp/pwv && /tmp/pwv/bin/pip install -q playwright==1.59.0 && /tmp/pwv/bin/python -m playwright install webkit
+          for s in vse_bloki bez_vboka vbok; do echo "=== $s"; /tmp/pwv/bin/python bloki.py $s; done

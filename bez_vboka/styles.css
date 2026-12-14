@@ -1,0 +1,34 @@
+@font-face{font-family:'Manrope';src:url(fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Golos Text';src:url(fonts/golos_text.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{--bg:#F4F2EE;--bg-alt:#E8E4DC;--ink:#1E2230;--muted:#4F5465;--line:#D3CEC4;--accent:#2747B8;--on-accent:#FBFAF7;--font-display:'Manrope',sans-serif;--font-body:'Golos Text',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:18px;line-height:1.55}
+h1,h2,h3,h4,p,li,dt,dd,blockquote,figcaption,summary{overflow-wrap:break-word;hyphens:auto}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,80px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin-bottom:32px}
+p{margin:0}
+a{color:inherit}
+section{padding:96px 0}
+.alt{background:var(--bg-alt)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0}
+.logo{font-family:var(--font-display);font-weight:800;text-decoration:none}
+.nav{display:flex;gap:24px}.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.hero{padding:0 0 96px}
+.hero__g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;padding-top:64px}
+.hero__txt p{color:var(--muted);margin-bottom:24px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:16px 28px;border-radius:6px;text-decoration:none;font-weight:600;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hint{font-size:15px;color:var(--muted);margin-top:12px}
+.zb-put p{color:var(--muted)}
+.prog{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
+.rezhim{display:flex;gap:8px;margin-bottom:32px}
+.cena{font-family:var(--font-display);font-size:clamp(28px,3vw,40px);font-weight:800;margin:16px 0 8px}
+.final{text-align:left}
+.final h2{font-size:clamp(36px,6vw,72px)}
+.foot{padding:32px 0;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media (max-width:800px){.hero__g,.prog{grid-template-columns:minmax(0,1fr);gap:24px}.nav{display:none}section{padding:64px 0}}
